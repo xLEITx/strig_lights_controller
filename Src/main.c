@@ -31,6 +31,8 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+#define THRESHOLD_DARK 2500
+#define THRESHOLD_LIGHT 3000
 
 /* USER CODE END PD */
 
@@ -43,8 +45,8 @@
 ADC_HandleTypeDef hadc1;
 
 /* USER CODE BEGIN PV */
-uint16_t ldr_readings = 0;
 
+uint16_t ldr_readings = 0;
 ADC_ChannelConfTypeDef sConf = {0};
 
 /* USER CODE END PV */
