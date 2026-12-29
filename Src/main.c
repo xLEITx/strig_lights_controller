@@ -43,6 +43,7 @@
 ADC_HandleTypeDef hadc1;
 
 /* USER CODE BEGIN PV */
+uint16_t ldr_readings = 0;
 
 /* USER CODE END PV */
 
@@ -90,6 +91,7 @@ int main(void)
   MX_GPIO_Init();
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
+  HAL_ADCEx_Calibration_Start(&hadc1);
 
   /* USER CODE END 2 */
 
@@ -97,6 +99,16 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    if(HAL_ADC_Start(&hadc1) == HAL_OK){
+      HAL_ADC_ConfigChannel(&hadc1, ADC_CHANNEL_7);
+      if (HAL_ADC_PollForConversion(&hadc1, 20) == HAL_OK)
+      {
+        ldr_readings = HAL_ADC_GetValue(&hadc1);
+      }
+      HAL_ADC_Stop(&hadc1);
+      
+    }
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
