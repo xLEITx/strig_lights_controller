@@ -96,9 +96,6 @@ int main(void)
   MX_GPIO_Init();
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
-  sConf.Channel = ADC_CHANNEL_7;
-  sConf.Rank = 1;
-  sConf.SamplingTime = ADC_SAMPLETIME_56CYCLES;
 
   /* USER CODE END 2 */
 
