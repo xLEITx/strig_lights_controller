@@ -33,6 +33,7 @@
 /* USER CODE BEGIN PD */
 #define THRESHOLD_DARK 2500
 #define THRESHOLD_LIGHT 3000
+#define RELAY_PIN GPIO_PIN_4
 
 /* USER CODE END PD */
 
@@ -106,7 +107,6 @@ int main(void)
   while (1)
   {
     if(HAL_ADC_Start(&hadc1) == HAL_OK){
-      HAL_ADC_ConfigChannel(&hadc1, &sConf);
       if (HAL_ADC_PollForConversion(&hadc1, 20) == HAL_OK)
       {
         ldr_readings = HAL_ADC_GetValue(&hadc1);
@@ -114,6 +114,16 @@ int main(void)
       HAL_ADC_Stop(&hadc1);
       
     }
+
+    if (ldr_readings < THRESHOLD_DARK)
+    {
+      HAL_GPIO_WritePin(GPIOA, RELAY_PIN, GPIO_PIN_SET);
+    }else if (ldr_readings > THRESHOLD_LIGHT)
+    {
+      HAL_GPIO_WritePin(GPIOA, RELAY_PIN, GPIO_PIN_RESET);
+    }
+    
+    
 
     /* USER CODE END WHILE */
 
@@ -222,12 +232,23 @@ static void MX_ADC1_Init(void)
   */
 static void MX_GPIO_Init(void)
 {
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
   /* USER CODE BEGIN MX_GPIO_Init_1 */
 
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOA_CLK_ENABLE();
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin : PA4 */
+  GPIO_InitStruct.Pin = GPIO_PIN_4;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
